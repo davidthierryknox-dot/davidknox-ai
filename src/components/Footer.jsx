@@ -39,8 +39,9 @@ const socialLinks = [
 
 const navLinks = [
   { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Now', href: '#now' },
   { name: 'Writing', href: '#writing' },
-  { name: 'Work', href: '#work' },
   { name: 'Contact', href: '#contact' },
 ]
 

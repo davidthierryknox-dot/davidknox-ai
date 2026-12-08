@@ -11,7 +11,7 @@
       }
       .wordmark-medium {
         font-family: 'Spectral', Georgia, serif;
-        font-weight: 600; 
+        font-weight: 400; 
         font-size: 48px;
         letter-spacing: 0.08em;
         fill: #2a2420;
@@ -22,6 +22,6 @@
   <!-- DAVID in Light weight -->
   <text x="10" y="45" class="wordmark-light">DAVID</text>
   
-  <!-- KNOX in Medium weight -->
+  <!-- KNOX in Regular weight -->
   <text x="215" y="45" class="wordmark-medium">KNOX</text>
 </svg>

@@ -3,7 +3,8 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import About from './components/About'
 import Writing from './components/Writing'
-import Work from './components/Work'
+import Projects from './components/Projects'
+import Now from './components/Now'
 import Footer from './components/Footer'
 import { useSunTheme } from './hooks/useSunTheme'
 
@@ -36,8 +37,9 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Projects />
+        <Now />
         <Writing />
-        <Work />
       </main>
       <Footer />
     </div>
