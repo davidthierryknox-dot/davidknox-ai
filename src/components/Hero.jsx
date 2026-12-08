@@ -5,8 +5,9 @@ export default function Hero() {
         <h1 className="font-serif text-[clamp(2.5rem,8vw,4rem)] font-light text-charcoal tracking-[-0.01em] leading-tight mb-3">
           David <span className="font-normal">Knox</span>
         </h1>
-        <p className="font-sans text-sm md:text-base font-semibold uppercase tracking-[0.15em] text-sky leading-snug">
-          Risk Mitigation and Strategic Foresight
+        <p className="font-serif italic text-lg md:text-xl text-wood leading-relaxed max-w-2xl">
+          Speed without direction is a greyhound in a hall of mirrors. It runs beautifully and keeps biting its
+          own reflection.
         </p>
       </div>
     </section>
