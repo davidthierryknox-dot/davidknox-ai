@@ -26,11 +26,10 @@ function List({ title, items }) {
   return (
     <div>
       <h3 className="font-sans text-sm font-semibold uppercase tracking-wide text-wood/70 mb-3">{title}</h3>
-      <ul className="space-y-3 list-none p-0 m-0">
+      <ul className="space-y-1 list-none p-0 m-0">
         {items.map((p) => (
           <li key={p.slug}>
             <span className="font-serif text-lg text-charcoal">{p.name}</span>
-            <span className="text-wood"> — {p.summary.split('. ')[0].replace(/\.$/, '')}.</span>
           </li>
         ))}
       </ul>

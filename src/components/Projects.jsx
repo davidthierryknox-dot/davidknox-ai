@@ -44,53 +44,30 @@ function StatusPill({ status }) {
   )
 }
 
-function WhereItLives({ project }) {
-  if (project.link) {
-    return (
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="font-sans text-sm font-semibold text-sky hover:underline"
-      >
-        Open on {project.livesOn[0] || 'the web'} →
-      </a>
-    )
-  }
-  if (project.livesOn.length) {
-    return <span className="font-sans text-sm text-wood/70">Lives on {project.livesOn.join(', ')}</span>
-  }
-  if (project.visibility === 'Described only') {
-    return <span className="font-sans text-sm text-wood/70">Described here only</span>
-  }
-  return null
+// First sentence only, so cards stay short.
+const firstSentence = (text) => {
+  const match = text.match(/^.*?[.!?](?=\s+[A-Z"]|$)/)
+  return match ? match[0] : text
 }
 
 function ProjectCard({ project }) {
-  return (
-    <article className="flex flex-col h-full bg-white/40 dark:bg-white/5 border border-cloud rounded p-5">
+  const body = (
+    <>
       <div className="flex items-center justify-between gap-3 mb-3">
         <StatusPill status={project.status} />
         <span className="font-sans text-xs text-wood/60 whitespace-nowrap">{project.lastTouched}</span>
       </div>
-      <h3 className="font-serif text-xl font-medium text-charcoal leading-snug mb-2">{project.name}</h3>
-      <p className="text-wood text-base leading-relaxed mb-3">{project.summary}</p>
-      {project.shows && (
-        <p className="font-sans text-sm text-wood/80 mb-4">
-          <span className="font-semibold">What it shows:</span> {project.shows}
-        </p>
-      )}
-      <div className="mt-auto flex flex-wrap items-center gap-2">
-        {[...project.themes, project.type].map((tag) => (
-          <span key={tag} className="font-sans text-xs font-medium text-sky bg-sky/10 px-2 py-1 rounded">
-            {tag}
-          </span>
-        ))}
-      </div>
-      <div className="mt-3">
-        <WhereItLives project={project} />
-      </div>
-    </article>
+      <h3 className="font-serif text-xl font-medium text-charcoal leading-snug mb-1">{project.name}</h3>
+      <p className="text-wood/80 text-base leading-relaxed">{firstSentence(project.summary)}</p>
+    </>
+  )
+  const box = 'flex flex-col h-full bg-white/40 dark:bg-white/5 border border-cloud rounded p-5'
+  return project.link ? (
+    <a href={project.link} target="_blank" rel="noopener noreferrer" className={`${box} no-underline card-hover`}>
+      {body}
+    </a>
+  ) : (
+    <article className={box}>{body}</article>
   )
 }
 
@@ -126,23 +103,16 @@ export default function Projects() {
     <section id="projects" className="py-4 md:py-6 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-8 lg:px-12">
         <div className="bento-card reveal">
-          <h2 className="font-serif text-[clamp(1.75rem,5vw,2.441rem)] font-semibold text-charcoal tracking-[-0.01em] leading-snug mb-3">
+          <h2 className="font-serif text-[clamp(1.75rem,5vw,2.441rem)] font-semibold text-charcoal tracking-[-0.01em] leading-snug mb-2">
             Projects
           </h2>
-          <p className="text-wood max-w-3xl mb-8">
-            Ideas, prototypes and products I&apos;ve started, each with where it stands: what I built, what&apos;s
-            live, what&apos;s paused and what I stopped. Browse by theme, type or status.
-          </p>
+          <p className="text-wood mb-8">What I&apos;ve built, started, paused and stopped.</p>
 
           {featured && (
             <div className="border-l-4 border-sky bg-sky/5 rounded p-6 mb-10">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-sky mb-2">Featured</p>
               <h3 className="font-serif text-2xl font-medium text-charcoal mb-2">{featured.name}</h3>
-              <p className="text-wood mb-2">{featured.summary}</p>
-              <p className="font-sans text-sm text-wood/80">
-                <span className="font-semibold">What it shows:</span> {featured.shows}{' '}
-                <span className="text-wood/60">Full write-up coming soon.</span>
-              </p>
+              <p className="text-wood/80">{firstSentence(featured.summary)} Write-up coming soon.</p>
             </div>
           )}
 
