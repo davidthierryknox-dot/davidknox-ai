@@ -4,6 +4,7 @@ import projects from '../data/projects.json'
 const INITIAL_COUNT = 9
 
 const FEATURED_SLUG = 'incorruptible-company-diagnostics-capstone'
+const FEATURED_LINK = 'https://extern.com/portfolios/david-knox#works'
 
 const STATUS_ORDER = ['Idea', 'Designed', 'Prototype', 'In progress', 'Built', 'Live', 'Published', 'Paused', 'Stopped']
 
@@ -111,8 +112,16 @@ export default function Projects() {
           {featured && (
             <div className="border-l-4 border-sky bg-sky/5 rounded p-6 mb-10">
               <p className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-sky mb-2">Featured</p>
-              <h3 className="font-serif text-2xl font-medium text-charcoal mb-2">{featured.name}</h3>
-              <p className="text-wood/80">{firstSentence(featured.summary)} Write-up coming soon.</p>
+              <h3 className="font-serif text-2xl font-medium text-charcoal">
+                <a
+                  href={FEATURED_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-charcoal underline decoration-sky/50 underline-offset-4 hover:text-sky transition-colors"
+                >
+                  {featured.name}
+                </a>
+              </h3>
             </div>
           )}
 
