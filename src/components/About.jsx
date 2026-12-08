@@ -54,15 +54,37 @@ function Headshot() {
 }
 
 export default function About() {
+  // The photo stays hidden until someone clicks "About" (the nav link or the heading).
+  const [showPhoto, setShowPhoto] = useState(false)
+
+  useEffect(() => {
+    const onClick = (e) => {
+      if (e.target.closest && e.target.closest('a[href="#about"]')) setShowPhoto(true)
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+
   return (
     <section id="about" className="py-4 md:py-6 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-8 lg:px-12">
         <div className="bento-card reveal">
           <div className="flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-            <Headshot />
+            {showPhoto && (
+              <div className="animate-fade-in">
+                <Headshot />
+              </div>
+            )}
             <div className="max-w-2xl">
               <h2 className="font-serif text-[clamp(1.75rem,5vw,2.441rem)] font-semibold text-charcoal tracking-[-0.01em] leading-snug mb-4">
-                About
+                <button
+                  type="button"
+                  onClick={() => setShowPhoto((v) => !v)}
+                  aria-expanded={showPhoto}
+                  className="font-[inherit] text-inherit bg-transparent border-0 p-0 cursor-pointer hover:text-sky transition-colors"
+                >
+                  About
+                </button>
               </h2>
               <p className="text-wood">
                 A systems thinker drawn to messy problems where big ideas, data and human decisions collide.

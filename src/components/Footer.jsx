@@ -42,7 +42,6 @@ const navLinks = [
   { name: 'Projects', href: '#projects' },
   { name: 'Now', href: '#now' },
   { name: 'Writing', href: '#writing' },
-  { name: 'Work', href: '#work' },
   { name: 'Contact', href: '#contact' },
 ]
 
