@@ -1,0 +1,718 @@
+[
+  {
+    "slug": "apophenia-check-skill",
+    "name": "Apophenia check skill",
+    "status": "Built",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Walks a pattern someone thinks they've noticed through the scientific method and gives a verdict: supported, unsupported, unfalsifiable or not enough data.",
+    "shows": "Honest reasoning as a tool. Links to the honest-reasoning course."
+  },
+  {
+    "slug": "bias-audit-skill",
+    "name": "Bias audit skill",
+    "status": "Built",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Checks decisions, documents, meetings and forecasts for cognitive bias, noise and unfair treatment. Developed after listening to Sam Harris and Daniel Kahneman.",
+    "shows": "Turning behavioural-economics research into a working review tool."
+  },
+  {
+    "slug": "listen-brief-workflow",
+    "name": "Listen-brief workflow",
+    "status": "Built",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Workflow",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Turns spoken, spur-of-the-moment thinking into a brief and a listen version queued for ElevenReader.",
+    "shows": "Small tools that remove friction from everyday work."
+  },
+  {
+    "slug": "segment-builder-skill",
+    "name": "Segment builder skill",
+    "status": "Built",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Clusters normalised roles, leads or companies into named segments with K-Prototypes, with elbow and quality checks. Pairs with the role normaliser. Influenced by a paper on LLM-assisted segmentation.",
+    "shows": "Putting a clustering method to work on real GTM data."
+  },
+  {
+    "slug": "substack-a-yes-and-to-a16z-s-upside-down-hiring",
+    "name": "Substack: a yes-and to a16z's \"Upside-down hiring\"",
+    "status": "Published",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Essay",
+    "visibility": "Public",
+    "livesOn": [
+      "Substack"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Op-ed with a UK lens, built on personal anecdotes and post-2019 evidence.",
+    "shows": "Public writing voice."
+  },
+  {
+    "slug": "substack-neurodivergent-talent-as-an-advantage",
+    "name": "Substack: neurodivergent talent as an advantage",
+    "status": "In progress",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Essay",
+    "visibility": "Public",
+    "livesOn": [
+      "Substack"
+    ],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Post arguing that seeking out and accommodating neurodivergent talent in knowledge work is a competitive advantage.",
+    "shows": "Argument backed by evidence."
+  },
+  {
+    "slug": "use-case-workshops",
+    "name": "Use Case Workshops",
+    "status": "Live",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "Service",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Dec 2026",
+    "month": "2026-12",
+    "summary": "Four-stage, three-hour workshop that surfaces unknown tax exposure for enterprise buyers.",
+    "shows": "Consulting method that works in front of clients."
+  },
+  {
+    "slug": "ai-incident-governance-response-paper",
+    "name": "AI incident governance response paper",
+    "status": "In progress",
+    "themes": [
+      "AI governance & safety"
+    ],
+    "type": "Research",
+    "visibility": "Public",
+    "livesOn": [
+      "arXiv"
+    ],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Public response to Sidhu et al., \"Open Problems in AI Incident Governance\". Answers to all 17 open problems drafted.",
+    "shows": "Policy writing and position-taking on AI safety."
+  },
+  {
+    "slug": "dear-man-skills",
+    "name": "DEAR MAN skills",
+    "status": "Built",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Skills that coach a hard conversation, and write LinkedIn posts, using the DBT DEAR MAN structure.",
+    "shows": "Turning a communication method into tooling."
+  },
+  {
+    "slug": "incorruptible-scorecard-skill",
+    "name": "Incorruptible Scorecard skill",
+    "status": "Live",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Claude skill",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Scores a UK company against the five-layer mission-lock stack, with a Power Ledger and a mission-transmission map.",
+    "shows": "Packaging judgement into a reusable tool that others can run."
+  },
+  {
+    "slug": "mercor-ai-agent-fluency-capstone",
+    "name": "Mercor AI Agent Fluency capstone",
+    "status": "In progress",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Certification capstone built on context graphs and decision traces.",
+    "shows": "Formal credential backed by a working build."
+  },
+  {
+    "slug": "prompt-engineering-digest",
+    "name": "Prompt engineering digest",
+    "status": "Built",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Workflow",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Weekly email on prompting doc changes across Claude, ChatGPT and Gemini, plus a daily nugget.",
+    "shows": "Automation across n8n and scheduled agents."
+  },
+  {
+    "slug": "prompting-ebooks",
+    "name": "Prompting ebooks",
+    "status": "Idea",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Ebook",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Short ebooks on prompt and context engineering in three flavours: GTM, corporate governance and senior generalist.",
+    "shows": "Teaching what you use every day."
+  },
+  {
+    "slug": "role-normaliser-skill",
+    "name": "Role normaliser skill",
+    "status": "In progress",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Nov 2026",
+    "month": "2026-11",
+    "summary": "Normalises scraped job postings into function and a two-track seniority ladder, ready for clustering.",
+    "shows": "Data modelling for GTM and org analysis."
+  },
+  {
+    "slug": "cap-table-power-asymmetry-tool",
+    "name": "Cap-table power-asymmetry tool",
+    "status": "Idea",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Concept",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Oct 2026",
+    "month": "2026-10",
+    "summary": "Founder-side view that makes investor leverage in share structures visible.",
+    "shows": "Spotting a gap no existing tool covers."
+  },
+  {
+    "slug": "clay-certification-portfolio",
+    "name": "Clay certification portfolio",
+    "status": "In progress",
+    "themes": [
+      "GTM & RevOps"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Oct 2026",
+    "month": "2026-10",
+    "summary": "Portfolio across Clay's outbound, inbound and paid-ads tracks, with the Jev decision model as a decision layer. Outbound track passed.",
+    "shows": "Certified GTM engineering."
+  },
+  {
+    "slug": "clay-outbound-pipeline-vantis",
+    "name": "Clay outbound pipeline (Vantis)",
+    "status": "Built",
+    "themes": [
+      "GTM & RevOps"
+    ],
+    "type": "Workflow",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Oct 2026",
+    "month": "2026-10",
+    "summary": "Outbound engine with intent signals, CRM suppression, an integrity-check column and halt logic.",
+    "shows": "Pipelines that check themselves."
+  },
+  {
+    "slug": "agent-loop-engineering-template",
+    "name": "Agent loop-engineering template",
+    "status": "Built",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Framework",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Fillable template for three agent tiers with a five-step loop, permissions, failure modes and a pre-flight checklist.",
+    "shows": "Operational thinking about agents."
+  },
+  {
+    "slug": "atune",
+    "name": "ATUNE",
+    "status": "Paused",
+    "themes": [
+      "Cognitive design & coaching"
+    ],
+    "type": "Prototype",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Layer over Slack, Notion and transcripts that renders the same content to suit how each person takes it in, with headline, medium and full layers plus audio. Built with mission-lock from day one.",
+    "shows": "Universal design thinking turned into a product."
+  },
+  {
+    "slug": "companies-house-filings-skill",
+    "name": "Companies House filings skill",
+    "status": "Built",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Pulls a UK company's full filing history through the Companies House API and builds a timeline. The data step that feeds the scorecard.",
+    "shows": "API work and data pipelines, not just analysis."
+  },
+  {
+    "slug": "embedded-evaluator-service",
+    "name": "Embedded evaluator service",
+    "status": "Designed",
+    "themes": [
+      "AI governance & safety"
+    ],
+    "type": "Concept",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "External evaluator embedded in an AI lab, modelled on bank examiners. Job description written from a lab's governance commitment.",
+    "shows": "Institutional design."
+  },
+  {
+    "slug": "founder-governance-graph",
+    "name": "Founder governance graph",
+    "status": "Designed",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Research",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Context graph mapping investor playbooks against founder protections, to predict which protections survive a raise. Draws on UK, French and German registries.",
+    "shows": "Graph thinking applied to governance; moves the framework from diagnosis to prediction."
+  },
+  {
+    "slug": "incorruptible-uk-briefing-site",
+    "name": "Incorruptible UK briefing site",
+    "status": "Live",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "MVP",
+    "visibility": "Public",
+    "livesOn": [
+      "Live site"
+    ],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Briefing page that translates the framework into UK law and funding, with a Claude-powered Q&A.",
+    "shows": "Shipping a working product to a real audience."
+  },
+  {
+    "slug": "neutral-economic-impact-skill",
+    "name": "Neutral economic-impact skill",
+    "status": "Built",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Claude skill",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Neutral Incorruptible Economic Impact Framework as a skill: nine layers, fifteen steps, ten quality gates.",
+    "shows": "Framework design with explicit quality gates."
+  },
+  {
+    "slug": "prediction-market-trend-watcher",
+    "name": "Prediction-market trend watcher",
+    "status": "Prototype",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Prototype",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Python tool turning Kalshi probability swings and volume spikes into news leads.",
+    "shows": "Signal detection."
+  },
+  {
+    "slug": "shadow-jd-and-bias-checklist-method",
+    "name": "Shadow JD and bias-checklist method",
+    "status": "Built",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Claude skill",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Writes a \"shadow\" job description showing what a role really involves, with a Kahneman-style bias checklist.",
+    "shows": "Reading organisations from the outside."
+  },
+  {
+    "slug": "traceready",
+    "name": "TraceReady",
+    "status": "Designed",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "MVP",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "E-invoicing readiness assessments for UK accounting firms ahead of the April 2029 mandate.",
+    "shows": "Domain depth turned into a product."
+  },
+  {
+    "slug": "vida-compliance-monitor",
+    "name": "ViDA compliance monitor",
+    "status": "Prototype",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Sep 2026",
+    "month": "2026-09",
+    "summary": "Agent system watching 60+ EU sources for regulatory change: EUR-Lex monitor, page scraper, orchestrator.",
+    "shows": "Agents applied to regulatory intelligence."
+  },
+  {
+    "slug": "agent-design-safety-sop",
+    "name": "Agent-design safety SOP",
+    "status": "Built",
+    "themes": [
+      "AI governance & safety"
+    ],
+    "type": "Framework",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Aug 2026",
+    "month": "2026-08",
+    "summary": "Twelve-rule procedure for platform-agnostic agent design, drawn from a reported security incident and five outside sources.",
+    "shows": "Practical safety thinking for builders."
+  },
+  {
+    "slug": "radar",
+    "name": "Radar",
+    "status": "In progress",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Prototype",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Aug 2026",
+    "month": "2026-08",
+    "summary": "Personal AI chief of staff built on identity, stakeholder, strategy and operating-principle files.",
+    "shows": "Designing an agent around how one person actually works."
+  },
+  {
+    "slug": "uk-mission-locked-company-index",
+    "name": "UK mission-locked company index",
+    "status": "Paused",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Dataset",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Aug 2026",
+    "month": "2026-08",
+    "summary": "UK variant of the pbcindex dataset with a 0 to 10 Mission-Lock Score, plus a screen for which pbcindex companies have a UK presence. Proposed to William Zhu.",
+    "shows": "Research design and collaboration."
+  },
+  {
+    "slug": "incorruptible-company-diagnostics-capstone",
+    "name": "Incorruptible Company Diagnostics capstone",
+    "status": "Built",
+    "themes": [
+      "Mission-lock & governance"
+    ],
+    "type": "Research",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Jul 2026",
+    "month": "2026-07",
+    "summary": "Externship with Lean Startup Co. and Extern, mentored by Eric Ries. Applied the Incorruptible framework to Palantir, Avalara, Fonoa, BSI Group and MeetDoris, plus Vertex and Tumblr case studies.",
+    "shows": "Turning a governance thesis into a repeatable diagnosis of real companies. The lead case study."
+  },
+  {
+    "slug": "etclovg-agent-harness-taxonomy",
+    "name": "ETCLOVG agent-harness taxonomy",
+    "status": "Designed",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Framework",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Jun 2026",
+    "month": "2026-06",
+    "summary": "Seven-layer taxonomy for production agent harnesses, with observability and governance as the thinnest layers.",
+    "shows": "Seeing structure in a fast-moving field."
+  },
+  {
+    "slug": "gtm-shadow-ai-governance-playbook",
+    "name": "GTM shadow-AI governance playbook",
+    "status": "Built",
+    "themes": [
+      "GTM & RevOps"
+    ],
+    "type": "Framework",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "May 2026",
+    "month": "2026-05",
+    "summary": "Detecting and governing unauthorised AI tools in sales teams: 90-day plan and 15 ranked detection signals.",
+    "shows": "Where GTM and AI governance meet."
+  },
+  {
+    "slug": "implied-volatility-account-scoring",
+    "name": "Implied-volatility account scoring",
+    "status": "Designed",
+    "themes": [
+      "GTM & RevOps"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "May 2026",
+    "month": "2026-05",
+    "summary": "Options-pricing ideas applied to CRM: a 0 to 100 uncertainty score routing accounts to four motions, plus a fat-tail pipeline model.",
+    "shows": "Moving an idea from one field into another."
+  },
+  {
+    "slug": "uk-e-invoicing-readiness-self-assessment-app",
+    "name": "UK e-invoicing readiness self-assessment app",
+    "status": "Built",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "May 2026",
+    "month": "2026-05",
+    "summary": "React app for UK firms of 10 to 250 staff: five pillars, five maturity levels, six-month reassessment.",
+    "shows": "Interactive tool from domain knowledge."
+  },
+  {
+    "slug": "course-on-honest-reasoning",
+    "name": "Course on honest reasoning",
+    "status": "Idea",
+    "themes": [
+      "Writing & learning"
+    ],
+    "type": "Course",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Mar 2026",
+    "month": "2026-03",
+    "summary": "Course on dispassionate reasoning over hard ethical and political topics, in three audience tiers.",
+    "shows": "Teaching and curriculum design."
+  },
+  {
+    "slug": "decision-trace-builder",
+    "name": "Decision Trace Builder",
+    "status": "Prototype",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Feb 2026",
+    "month": "2026-02",
+    "summary": "Context Graph Service: a decision-trace JSON schema, two worked examples with CI checks, a small API and an early React front end. Aimed at deal-desk and discount decisions.",
+    "shows": "Context graphs and organisational memory, built rather than just described."
+  },
+  {
+    "slug": "manzas-io",
+    "name": "Manzas.io",
+    "status": "Stopped",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "MVP",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Feb 2026",
+    "month": "2026-02",
+    "summary": "RFP and tender marketplace with AI-drafted vendor answers. MVP shipped; stalled because buyers lacked budget authority, and cold outbound failed.",
+    "shows": "Shipping, then stopping honestly and saying why."
+  },
+  {
+    "slug": "rag-pipeline-from-scratch",
+    "name": "RAG pipeline from scratch",
+    "status": "Built",
+    "themes": [
+      "AI tooling & agents"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [
+      "GitHub"
+    ],
+    "link": "",
+    "lastTouched": "Feb 2026",
+    "month": "2026-02",
+    "summary": "Retrieval pipeline in Python with TF-IDF, numpy and pickle. The run was blocked by low memory.",
+    "shows": "Hands-on technical fluency."
+  },
+  {
+    "slug": "e-invoicing-vendor-classification-matrix",
+    "name": "E-invoicing vendor classification matrix",
+    "status": "Built",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "Dataset",
+    "visibility": "Described only",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Jan 2026",
+    "month": "2026-01",
+    "summary": "Scoring of 25 Peppol-certified vendors on compliance, automation and integration.",
+    "shows": "Market mapping."
+  },
+  {
+    "slug": "tour-de-france-and-wine-appellation-map",
+    "name": "Tour de France and wine appellation map",
+    "status": "Prototype",
+    "themes": [
+      "Side projects"
+    ],
+    "type": "Prototype",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "2026",
+    "month": "2026-01",
+    "summary": "QGIS map layering Tour de France stages over wine appellations.",
+    "shows": "Range: spatial thinking outside work."
+  },
+  {
+    "slug": "forensic-e-invoicing-rfp-template",
+    "name": "Forensic e-invoicing RFP template",
+    "status": "Built",
+    "themes": [
+      "Tax tech & e-invoicing"
+    ],
+    "type": "Framework",
+    "visibility": "Public",
+    "livesOn": [],
+    "link": "",
+    "lastTouched": "Dec 2025",
+    "month": "2025-12",
+    "summary": "Ten-tab RFP template built on outcome attribution, with an HTML demo.",
+    "shows": "Buyer-side thinking from years on the vendor side."
+  }
+]
