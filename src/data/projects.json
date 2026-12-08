@@ -176,22 +176,6 @@
     "shows": "Packaging judgement into a reusable tool that others can run."
   },
   {
-    "slug": "mercor-ai-agent-fluency-capstone",
-    "name": "Mercor AI Agent Fluency capstone",
-    "status": "In progress",
-    "themes": [
-      "AI tooling & agents"
-    ],
-    "type": "Prototype",
-    "visibility": "Public",
-    "livesOn": [],
-    "link": "",
-    "lastTouched": "Nov 2026",
-    "month": "2026-11",
-    "summary": "Certification capstone built on context graphs and decision traces.",
-    "shows": "Formal credential backed by a working build."
-  },
-  {
     "slug": "prompt-engineering-digest",
     "name": "Prompt engineering digest",
     "status": "Built",
