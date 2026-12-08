@@ -1,10 +1,15 @@
 // Turns the portfolio inventory (Google Sheet, downloaded as CSV) into
-// src/data/projects.json, which the Projects and Now sections read.
+// src/data/projects.locked.json, which the Projects and Now sections read
+// once a visitor enters the passphrase. The file is encrypted, so the public
+// repository never holds the project list in plain text.
 //
 // Usage:
 //   1. In the Google Sheet: File > Download > Comma-separated values (.csv)
-//   2. node scripts/sync-projects.mjs path/to/downloaded.csv
-//   3. Commit src/data/projects.json
+//   2. PROJECTS_PASSPHRASE='the passphrase' node scripts/sync-projects.mjs path/to/downloaded.csv
+//   3. Commit src/data/projects.locked.json
+//
+// To change the passphrase, rerun step 2 with the new one and share it with
+// whoever should see the projects.
 //
 // Only public columns are copied. Rows marked Private are dropped here, so
 // they never reach the repository. Internal columns (Next step, Source) are
@@ -13,13 +18,15 @@
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
+import { encryptJson } from './lock-data.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const outPath = path.join(__dirname, '..', 'src', 'data', 'projects.json')
+const outPath = path.join(__dirname, '..', 'src', 'data', 'projects.locked.json')
 
 const csvPath = process.argv[2]
-if (!csvPath) {
-  console.error('Usage: node scripts/sync-projects.mjs <inventory.csv>')
+const passphrase = process.env.PROJECTS_PASSPHRASE
+if (!csvPath || !passphrase) {
+  console.error("Usage: PROJECTS_PASSPHRASE='...' node scripts/sync-projects.mjs <inventory.csv>")
   process.exit(1)
 }
 
@@ -110,5 +117,5 @@ const projects = rows
   })
   .sort((a, b) => b.month.localeCompare(a.month) || a.name.localeCompare(b.name))
 
-fs.writeFileSync(outPath, JSON.stringify(projects, null, 2) + '\n')
-console.log(`Wrote ${projects.length} projects to ${path.relative(process.cwd(), outPath)} (${rows.length - projects.length} private rows dropped)`)
+fs.writeFileSync(outPath, JSON.stringify(await encryptJson(projects, passphrase), null, 2) + '\n')
+console.log(`Wrote ${projects.length} encrypted projects to ${path.relative(process.cwd(), outPath)} (${rows.length - projects.length} private rows dropped)`)

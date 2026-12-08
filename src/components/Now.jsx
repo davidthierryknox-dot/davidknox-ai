@@ -1,8 +1,4 @@
-import projects from '../data/projects.json'
-
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
-const latestMonth = projects.reduce((max, p) => (p.month > max ? p.month : max), '')
 
 function monthLabel(key) {
   const [year, month] = key.split('-')
@@ -13,13 +9,6 @@ function previousMonth(key) {
   const [year, month] = key.split('-').map(Number)
   return month === 1 ? `${year - 1}-12` : `${year}-${String(month - 1).padStart(2, '0')}`
 }
-
-const recentMonths = latestMonth ? [latestMonth, previousMonth(latestMonth)] : []
-
-const inProgress = projects.filter((p) => p.status === 'In progress')
-const recentlyDone = projects.filter(
-  (p) => ['Built', 'Live', 'Published'].includes(p.status) && recentMonths.includes(p.month)
-).slice(0, 6)
 
 function List({ title, items }) {
   if (!items.length) return null
@@ -37,7 +26,16 @@ function List({ title, items }) {
   )
 }
 
-export default function Now() {
+export default function Now({ projects }) {
+  const latestMonth = projects ? projects.reduce((max, p) => (p.month > max ? p.month : max), '') : ''
+  const recentMonths = latestMonth ? [latestMonth, previousMonth(latestMonth)] : []
+  const inProgress = projects ? projects.filter((p) => p.status === 'In progress') : []
+  const recentlyDone = projects
+    ? projects
+        .filter((p) => ['Built', 'Live', 'Published'].includes(p.status) && recentMonths.includes(p.month))
+        .slice(0, 6)
+    : []
+
   return (
     <section id="now" className="py-4 md:py-6 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-8 lg:px-12">
@@ -50,10 +48,14 @@ export default function Now() {
               <span className="font-sans text-sm text-wood/60">Updated {monthLabel(latestMonth)}</span>
             )}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <List title="Working on" items={inProgress} />
-            <List title="Recently finished" items={recentlyDone} />
-          </div>
+          {projects ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <List title="Working on" items={inProgress} />
+              <List title="Recently finished" items={recentlyDone} />
+            </div>
+          ) : (
+            <p className="text-wood">What I&apos;m working on opens with the Projects passphrase above.</p>
+          )}
         </div>
       </div>
     </section>

@@ -22,7 +22,7 @@ David Knox has worked with organizations including Avalara, Vertex, Oracle, Sovo
 - Bluesky: https://bsky.app/profile/davidknoxhere.bsky.social
 
 ## Projects
-The Projects section lists David's ideas, prototypes and products with an honest status for each (idea, prototype, built, live, paused or stopped), filterable by theme, type and status. Themes include mission-lock and company governance (the Incorruptible framework), AI governance and safety, AI tooling and agents, tax technology and e-invoicing, and GTM and RevOps.
+The Projects section lists David's ideas, prototypes and products with an honest status for each. It is private for now and opens with a passphrase that David shares directly.
 
 ## Content
 The site features David's professional portfolio, writing on strategy and technology, and contact information.

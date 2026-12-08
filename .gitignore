@@ -31,3 +31,6 @@ dist-ssr
 /*.png
 /*.webp
 /*.gif
+
+# Plain-text project list must never be committed; only the encrypted copy is.
+src/data/projects.json

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import projects from '../data/projects.json'
 
 const INITIAL_COUNT = 9
 
@@ -26,7 +25,7 @@ const FACETS = [
   { key: 'status', label: 'Status', values: (p) => [p.status] },
 ]
 
-function facetOptions(facet) {
+function facetOptions(facet, projects) {
   const counts = new Map()
   projects.forEach((p) => facet.values(p).forEach((v) => counts.set(v, (counts.get(v) || 0) + 1)))
   const names = [...counts.keys()]
@@ -72,11 +71,68 @@ function ProjectCard({ project }) {
   )
 }
 
-export default function Projects() {
+function LockedProjects({ onUnlock }) {
+  const [phrase, setPhrase] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  const submit = async (e) => {
+    e.preventDefault()
+    if (!phrase.trim() || busy) return
+    setBusy(true)
+    setError('')
+    try {
+      await onUnlock(phrase)
+    } catch {
+      setError("That passphrase didn't work. Check it and try again.")
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <p className="text-wood mb-6">
+        My projects are private for now. If I&apos;ve shared the passphrase with you, enter it here.
+      </p>
+      <form onSubmit={submit} className="flex flex-col sm:flex-row gap-3 max-w-xl">
+        <label htmlFor="projects-passphrase" className="sr-only">
+          Passphrase
+        </label>
+        <input
+          id="projects-passphrase"
+          type="password"
+          autoComplete="off"
+          spellCheck="false"
+          value={phrase}
+          onChange={(e) => setPhrase(e.target.value)}
+          placeholder="Passphrase"
+          aria-invalid={error ? 'true' : undefined}
+          aria-describedby={error ? 'projects-passphrase-error' : undefined}
+          className="flex-1 font-sans text-base px-4 py-2 rounded border border-cloud bg-white/60 dark:bg-white/5 text-charcoal focus:outline-none focus:border-sky"
+        />
+        <button
+          type="submit"
+          disabled={busy}
+          className="font-sans text-sm font-semibold px-5 py-2 rounded-full border border-sky bg-sky text-white hover:opacity-90 transition-opacity disabled:opacity-60"
+        >
+          {busy ? 'Checking…' : 'Unlock'}
+        </button>
+      </form>
+      <p id="projects-passphrase-error" role="alert" className="font-sans text-sm text-error mt-3 min-h-[1.25rem]">
+        {error}
+      </p>
+    </>
+  )
+}
+
+function ProjectList({ projects }) {
   const [selected, setSelected] = useState({ themes: [], type: [], status: [] })
   const [showAll, setShowAll] = useState(false)
 
-  const options = useMemo(() => Object.fromEntries(FACETS.map((f) => [f.key, facetOptions(f)])), [])
+  const options = useMemo(
+    () => Object.fromEntries(FACETS.map((f) => [f.key, facetOptions(f, projects)])),
+    [projects]
+  )
   const featured = projects.find((p) => p.slug === FEATURED_SLUG)
 
   // Within a facet, any selected value matches. Across facets, all must match.
@@ -88,7 +144,7 @@ export default function Projects() {
           return chosen.length === 0 || f.values(p).some((v) => chosen.includes(v))
         })
       ),
-    [selected]
+    [projects, selected]
   )
 
   const anySelected = FACETS.some((f) => selected[f.key].length > 0)
@@ -101,96 +157,104 @@ export default function Projects() {
     }))
 
   return (
+    <>
+      <p className="text-wood mb-8">What I&apos;ve built, started, paused and stopped.</p>
+
+      {featured && (
+        <div className="border-l-4 border-sky bg-sky/5 rounded p-6 mb-10">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-sky mb-2">Featured</p>
+          <h3 className="font-serif text-2xl font-medium text-charcoal">
+            <a
+              href={FEATURED_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-charcoal underline decoration-sky/50 underline-offset-4 hover:text-sky transition-colors"
+            >
+              {featured.name}
+            </a>
+          </h3>
+        </div>
+      )}
+
+      <div className="space-y-4 mb-6">
+        {FACETS.map((facet) => (
+          <div key={facet.key} className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4">
+            <span className="font-sans text-sm font-semibold uppercase tracking-wide text-wood/70 md:w-20 shrink-0">
+              {facet.label}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {options[facet.key].map(({ name, count }) => {
+                const on = selected[facet.key].includes(name)
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => toggle(facet.key, name)}
+                    className={`font-sans text-sm px-3 py-1 rounded-full border transition-colors ${
+                      on
+                        ? 'bg-sky text-white border-sky'
+                        : 'bg-transparent text-wood border-cloud hover:border-sky'
+                    }`}
+                  >
+                    {name} <span className={on ? 'text-white/80' : 'text-wood/50'}>{count}</span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between gap-4 mb-6 font-sans text-sm text-wood/70">
+        <span aria-live="polite">
+          Showing {shown.length} of {anySelected ? `${visible.length} matching` : projects.length}
+        </span>
+        {anySelected && (
+          <button
+            type="button"
+            onClick={() => setSelected({ themes: [], type: [], status: [] })}
+            className="text-sky font-semibold hover:underline"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      {visible.length === 0 ? (
+        <p className="text-wood/70">Nothing matches all of those filters. Try removing one.</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {shown.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
+          ))}
+        </div>
+      )}
+
+      {!anySelected && !showAll && visible.length > INITIAL_COUNT && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="font-sans text-sm font-semibold px-5 py-2 rounded-full border border-sky text-sky hover:bg-sky hover:text-white transition-colors"
+          >
+            Show all {visible.length} projects
+          </button>
+        </div>
+      )}
+    </>
+  )
+}
+
+export default function Projects({ projects, onUnlock }) {
+  return (
     <section id="projects" className="py-4 md:py-6 scroll-mt-20">
       <div className="max-w-[1200px] mx-auto px-6 md:px-8 lg:px-12">
         <div className="bento-card reveal">
           <h2 className="font-serif text-[clamp(1.75rem,5vw,2.441rem)] font-semibold text-charcoal tracking-[-0.01em] leading-snug mb-2">
             Projects
           </h2>
-          <p className="text-wood mb-8">What I&apos;ve built, started, paused and stopped.</p>
-
-          {featured && (
-            <div className="border-l-4 border-sky bg-sky/5 rounded p-6 mb-10">
-              <p className="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-sky mb-2">Featured</p>
-              <h3 className="font-serif text-2xl font-medium text-charcoal">
-                <a
-                  href={FEATURED_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-charcoal underline decoration-sky/50 underline-offset-4 hover:text-sky transition-colors"
-                >
-                  {featured.name}
-                </a>
-              </h3>
-            </div>
-          )}
-
-          <div className="space-y-4 mb-6">
-            {FACETS.map((facet) => (
-              <div key={facet.key} className="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-4">
-                <span className="font-sans text-sm font-semibold uppercase tracking-wide text-wood/70 md:w-20 shrink-0">
-                  {facet.label}
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {options[facet.key].map(({ name, count }) => {
-                    const on = selected[facet.key].includes(name)
-                    return (
-                      <button
-                        key={name}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => toggle(facet.key, name)}
-                        className={`font-sans text-sm px-3 py-1 rounded-full border transition-colors ${
-                          on
-                            ? 'bg-sky text-white border-sky'
-                            : 'bg-transparent text-wood border-cloud hover:border-sky'
-                        }`}
-                      >
-                        {name} <span className={on ? 'text-white/80' : 'text-wood/50'}>{count}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 mb-6 font-sans text-sm text-wood/70">
-            <span aria-live="polite">
-              Showing {shown.length} of {anySelected ? `${visible.length} matching` : projects.length}
-            </span>
-            {anySelected && (
-              <button
-                type="button"
-                onClick={() => setSelected({ themes: [], type: [], status: [] })}
-                className="text-sky font-semibold hover:underline"
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
-
-          {visible.length === 0 ? (
-            <p className="text-wood/70">Nothing matches all of those filters. Try removing one.</p>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {shown.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </div>
-          )}
-
-          {!anySelected && !showAll && visible.length > INITIAL_COUNT && (
-            <div className="mt-6 text-center">
-              <button
-                type="button"
-                onClick={() => setShowAll(true)}
-                className="font-sans text-sm font-semibold px-5 py-2 rounded-full border border-sky text-sky hover:bg-sky hover:text-white transition-colors"
-              >
-                Show all {visible.length} projects
-              </button>
-            </div>
-          )}
+          {projects ? <ProjectList projects={projects} /> : <LockedProjects onUnlock={onUnlock} />}
         </div>
       </div>
     </section>
