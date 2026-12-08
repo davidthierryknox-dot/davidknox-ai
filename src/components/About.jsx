@@ -88,7 +88,6 @@ export default function About() {
               </h2>
               <p className="text-wood">
                 A systems thinker drawn to messy problems where big ideas, data and human decisions collide.
-                First principles, evidence and clear trade-offs over hype.
               </p>
             </div>
           </div>
