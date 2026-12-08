@@ -56,10 +56,6 @@ export default function Footer() {
             <h2 className="font-serif text-2xl md:text-3xl font-semibold text-charcoal tracking-[-0.01em] mb-4">
               Let&apos;s connect
             </h2>
-            <p className="text-wood mb-6 max-w-md">
-              Whether you&apos;re navigating Nexus in Texas, exploring the edges of AGI,
-              or just want to talk about how Pomeranians are the best, I&apos;d love to hear from you.
-            </p>
             <a
               href="mailto:david@davidknox.ai"
               className="inline-flex items-center gap-2 font-sans font-semibold text-sky bg-sky/10 hover:bg-sky/20 px-5 py-2.5 rounded-full hover:gap-3 transition-all no-underline"
